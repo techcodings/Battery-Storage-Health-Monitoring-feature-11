@@ -106,6 +106,35 @@
       box-shadow: var(--shadow);
     }
     .kpi:hover { transform: translateY(-3px); border-color: var(--accent-3); }
+.btn-back-top {
+  animation: pulseGlow 2s infinite alternate;
+}
+@keyframes pulseGlow {
+  from {
+    box-shadow: 0 0 10px rgba(186, 255, 55, 0.4);
+  }
+  to {
+    box-shadow: 0 0 22px rgba(190, 255, 80, 0.9);
+  }
+}
+
+/* Responsive alignment fix */
+@media (max-width: 768px) {
+  .btn-back-top {
+    top: 10px;
+    right: 10px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  .title h1 {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+  .title .sub {
+    text-align: center;
+    font-size: 0.95rem;
+  }
+}
 
     .kpi h3 {
       color: var(--muted);
