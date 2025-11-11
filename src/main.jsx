@@ -81,13 +81,57 @@ const App = () => {
   const critCount = activeAnom.anomalies.filter(a=>a.severity==='critical').length
 
   return (<div className="wrap">
-    <div className="title">
-      <div>
-        <h1>Battery & Storage — Dashboard</h1>
-        <div className="sub">Edit inputs → preview instantly → refresh from API.</div>
-      </div>
-      
+    <div className="title" style={{ position: "relative" }}>
+  {/* ✅ Back to Home button (top-right) */}
+  <a
+    href="https://energy-verse-portal.netlify.app/?feature=9"
+    className="btn-back-top"
+    style={{
+      position: "absolute",
+      top: "0",
+      right: "0",
+      background: "linear-gradient(90deg, #d8ff4b, #9aff64)",
+      color: "#0b0f06",
+      padding: "8px 16px",
+      borderRadius: "10px",
+      fontWeight: "700",
+      textDecoration: "none",
+      boxShadow: "0 0 14px rgba(190,255,90,0.55)",
+      transition: "all 0.3s ease",
+      zIndex: 1000,
+    }}
+    onMouseEnter={(e) =>
+      (e.currentTarget.style.boxShadow = "0 0 22px rgba(200,255,100,0.9)")
+    }
+    onMouseLeave={(e) =>
+      (e.currentTarget.style.boxShadow = "0 0 14px rgba(190,255,90,0.55)")
+    }
+  >
+    ← Back to Home
+  </a>
+
+  <div>
+    <h1
+      style={{
+        color: "#d8ff4b",
+        textShadow: "0 0 10px rgba(200,255,80,0.6)",
+        marginBottom: "4px",
+      }}
+    >
+      ⚡ Battery & Storage — Dashboard
+    </h1>
+    <div
+      className="sub"
+      style={{
+        color: "#baff7b",
+        textShadow: "0 0 6px rgba(180,255,100,0.4)",
+      }}
+    >
+      AI-powered cell analytics • charge cycles • anomalies
     </div>
+  </div>
+</div>
+
 
     <div className="kpis">
       <KPI label="Avg SoC" value={`${avgSoC}%`} hint="mean across cells"/>
